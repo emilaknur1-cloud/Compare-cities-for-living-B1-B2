@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 2: Big City vs. Smaller City — B1 Practical English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8F7F4',
+            ink: '#0F172A',
+            muted: '#475569',
+            brand: '#1D4ED8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & 60-Minute Progress Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="progressBar" class="h-full bg-blue-700 transition-all duration-300" style="width: 16.66%;"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-700 text-white text-xs font-bold tracking-wide">
+              LESSON 2 · B1 · 60 MIN
+            </span>
+            <span id="stageTimeBadge" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+              ⏱ 1-кезең · 7 мин
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 mt-1 truncate">
+            Big City vs. Smaller City — Үлкен қала ма, әлде шағын қала ма?
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="prevBtn"
+            onclick="prevStage()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            ← Алдыңғы
+          </button>
+          <button
+            type="button"
+            id="nextBtn"
+            onclick="nextStage()"
+            class="px-4 py-2 rounded-xl bg-blue-700 text-white text-xs sm:text-sm font-semibold hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            Келесі →
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Stage Navigation Tabs -->
+      <nav aria-label="Сабақ кезеңдері" id="stageTabs" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated via JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Stage Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== STAGE 1: WARM-UP & LESSON 1 VOCAB RECALL ==================== -->
+    <section id="stage-0" class="stage-panel fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700">1-кезең · Warm-Up &amp; Quick Recall (7 мин)</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          How has your week been? — Аптаңыз қалай өтті?
+        </h2>
+        <p class="text-slate-600 mt-2 text-base">
+          Бүгінгі сабақты еркін әңгімеден бастайық. Төмендегі 4 дайын үлгінің бірін таңдап, аптаңыз қалай өткенін айтып беріңіз (қажет сөздің қазақшасын батырманы басып тексеруге болады):
+        </p>
+
+        <div id="warmupGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Quick Recall of Lesson 1 Vocabulary -->
+      <div class="panel rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+              Өткен сабақты еске түсіру · Lesson 1 Vocab Check
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">
+              1-сабақтағы 6 сөзді анықтамасымен сәйкестендіріңіз
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="recallScore" class="text-sm font-bold text-emerald-800"></span>
+            <button type="button" onclick="checkRecall()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">
+              Тексеру
+            </button>
+            <button type="button" onclick="resetRecall()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+              Қайта бастау
+            </button>
+          </div>
+        </div>
+
+        <div id="recallGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: GRAMMAR REVISION & QUIZ ==================== -->
+    <section id="stage-1" class="stage-panel hidden fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">2-кезең · Grammar Revision (12 мин)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            Салыстыру және Шартты сөйлем ережелерін қайталау
+          </h2>
+          <p class="text-slate-600 mt-2 text-base">
+            Қалаларды, жұмыс мүмкіндіктерін және өмір сүру жағдайларын сауатты салыстыру үшін 1-сабақта өткен 3 негізгі грамматикалық құралды еске түсірейік:
+          </p>
+        </div>
+
+        <!-- Visual Comparison Scale Diagram -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+            Визуалды шкала: Айырмашылық деңгейін қалай көрсетеміз?
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-white border border-slate-200 p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-slate-500">Кішкентай айырмашылық</span>
+                <span class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">+10%</span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900">a bit / slightly + -er (more)</div>
+              <p class="text-xs text-slate-600 mt-1.5">«Сәл / аздап» — елеусіз айырмашылықты көрсетеді.</p>
+              <p class="text-sm font-semibold text-blue-800 mt-2 bg-blue-50/70 p-2 rounded-lg">
+                «Food is <strong>slightly cheaper</strong> there.»
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-blue-50/80 border-2 border-blue-300 p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-blue-800">Үлкен айырмашылық</span>
+                <span class="text-xs font-extrabold text-white bg-blue-700 px-2 py-0.5 rounded">+++80%</span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900">much / far / a lot + -er (more)</div>
+              <p class="text-xs text-slate-700 mt-1.5">«Әлдеқайда / көпке» — айқын, үлкен айырмашылық (<em>of</em> қосылмайды!).</p>
+              <p class="text-sm font-semibold text-slate-900 mt-2 bg-white p-2 rounded-lg border border-blue-200">
+                «Almaty is <strong>much busier</strong> than a small town.»
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-emerald-50/80 border-2 border-emerald-300 p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-emerald-800">Ең жоғары деңгей (№1)</span>
+                <span class="text-xs font-extrabold text-white bg-emerald-700 px-2 py-0.5 rounded">MAX #1</span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900">the + -est / the most + adj</div>
+              <p class="text-xs text-slate-700 mt-1.5">«Ең ...» — барлық нұсқаның ішіндегі ең бастысын атайды.</p>
+              <p class="text-sm font-semibold text-slate-900 mt-2 bg-white p-2 rounded-lg border border-emerald-200">
+                «Traffic is <strong>the biggest</strong> problem.»
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Kazakh Grammar Rule Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 p-5 bg-white">
+            <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">1-ереже · Comparative</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">Екі қаланы салыстыру</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Қысқа сын есімге <strong>-er</strong> (<em>faster, quieter</em>), ұзын сын есімге <strong>more</strong> (<em>more expensive, more stressful</em>) жалғанады. Алдына <strong>much / far / a lot</strong> қойсақ, айырмашылықтың үлкен екенін көрсетеміз.
+            </p>
+            <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold">
+              Есте сақтаңыз: <s>a lot of bigger</s> емес, <strong>a lot bigger</strong> (<em>of</em>-сыз) айтылады!
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5 bg-white">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">2-ереже · Superlative</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">Ең басты артықшылық пен мәселе</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Көп нұсқаның ішінен №1 таңдауды айту үшін қолданылады: <strong>the + -est</strong> (<em>the cheapest, the fastest</em>) немесе <strong>the most + сын есім</strong> (<em>the most important, the most comfortable</em>).
+            </p>
+            <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 font-semibold">
+              Мысал: «Salary is <strong>the most important</strong> factor for young specialists.»
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5 bg-white">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">3-ереже · Second Conditional</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">If + Past Simple, would + verb</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              «Егер мен басқа қалаға көшсем / басқа жұмыс таңдасам, өмірім қалай өзгерер еді?» деген нақты болжам жасау үшін қолданылады. <strong>If</strong> бөлігінде өткен шақ (<em>moved, lived, had</em>), екінші бөлікте <strong>would + бастапқы етістік</strong> тұрады.
+            </p>
+            <div class="mt-3 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 font-semibold">
+              Мысал: «<strong>If I lived</strong> in a smaller city, <strong>I would save</strong> more money.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 6-Question Grammar Revision Quiz -->
+      <div class="panel rounded-3xl p-6 sm:p-8 border-t-4 border-t-blue-700">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+              Жаттығу · Грамматиканы тексеру (6 сұрақ)
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">
+              Дұрыс нұсқаны басып, қазақша түсіндірмені тексеріңіз
+            </h3>
+          </div>
+          <button type="button" onclick="resetGrammarQuiz()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Қайта бастау
+          </button>
+        </div>
+
+        <div id="grammarQuizContainer" class="space-y-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: NEW CITY & LIFESTYLE VOCABULARY ==================== -->
+    <section id="stage-2" class="stage-panel hidden fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">3-кезең · New Vocabulary (12 мин)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Қала, мансап және күнделікті өмірге қажетті 7 жаңа сөз
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="toggleAllVocabBtn"
+            onclick="toggleAllNewVocab()"
+            class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition"
+          >
+            🇰🇿 Барлық аударманы көрсету
+          </button>
+        </div>
+        <p class="text-slate-600 text-base mb-6">
+          Алдымен сурет пен мысал сөйлемге қарап мағынасын тауып көріңіз. Қазақша аудармасын көру үшін карточкадағы батырманы басыңыз:
+        </p>
+
+        <div id="newVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Immediate 7-Sentence Fill-in-the-Blank Exercise -->
+      <div class="panel rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+              Жаттығу · Жаңа сөздерді сөйлемде қолдану (7 сұрақ)
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">
+              Бос орынға сәйкес сөзді таңдап, нәтижесін тексеріңіз
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="newVocabScore" class="text-sm font-bold text-emerald-800"></span>
+            <button type="button" onclick="checkNewVocabFill()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">
+              Тексеру
+            </button>
+            <button type="button" onclick="resetNewVocabFill()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+              Тазалау
+            </button>
+          </div>
+        </div>
+
+        <div id="newVocabFillContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: REALISTIC B1 READING TEXT ==================== -->
+    <section id="stage-3" class="stage-panel hidden fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">4-кезең · Realistic Reading (8 мин)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Almaty vs. a Smaller City: What Really Matters?
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            id="highlightTextBtn"
+            onclick="toggleReadingHighlights()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2"
+          >
+            <span>🔍</span>
+            <span id="highlightBtnText">Грамматика мен сөздікті бояу</span>
+          </button>
+        </div>
+
+        <!-- Color Legend (Shown when highlights active) -->
+        <div id="readingLegend" class="hidden flex flex-wrap items-center gap-4 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-emerald-200 border border-emerald-500"></span>
+            <span>Lesson 1 &amp; 2 Vocabulary</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-blue-200 border border-blue-500"></span>
+            <span>Comparatives &amp; Superlatives</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-amber-200 border border-amber-500"></span>
+            <span>Second Conditional (If + Past, would)</span>
+          </span>
+        </div>
+
+        <!-- Reading Text Box -->
+        <div id="readingTextBody" class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-7 space-y-4 text-base sm:text-lg leading-relaxed text-slate-800">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- 3 Practical Comprehension & Discussion Questions -->
+      <div class="panel rounded-3xl p-6 sm:p-8 border-t-4 border-t-blue-700">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+          Мәтін бойынша талқылау · 3 практикалық сұрақ
+        </span>
+        <h3 class="text-xl font-bold text-slate-900 mt-2 mb-4">
+          Мәтінге сүйеніп және өз тәжірибеңізді қосып жауап беріңіз:
+        </h3>
+
+        <div id="readingQuestionsContainer" class="space-y-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: STRUCTURED SPEAKING MASTERY ==================== -->
+    <section id="stage-4" class="stage-panel hidden fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">5-кезең · Structured Speaking Mastery (14 мин)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            Қала, жұмыс және өмір салты туралы кез келген сұраққа сенімді жауап беру
+          </h2>
+          <p class="text-slate-600 mt-2 text-base">
+            Жауабыңыз қысқа үзіліп қалмауы үшін төмендегі <strong>3 қадамдық жүйені</strong> қолданыңыз. Алдымен көмексіз сөйлеп көріңіз, қажет болса ғана карточкадағы «Көмекші сөйлемдерді» ашыңыз:
+          </p>
+        </div>
+
+        <!-- 3-Step Visual Speaking Framework -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-800">1-қадам · Direct Answer</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Нақты жауап беру</h3>
+            <p class="text-sm text-slate-700 mt-1.5">Өз таңдауыңызды бірден ашық айтыңыз.</p>
+            <div class="mt-3 p-2.5 rounded-xl bg-white border border-blue-100 text-xs font-semibold text-slate-900">
+              «Honestly, for my career right now, a big city makes more sense.»
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">2-қадам · Comparison + Trade-Off</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Салыстыру және ымыра</h3>
+            <p class="text-sm text-slate-700 mt-1.5">Үлкен/кіші айырмашылықты және екінші жағын салыстырыңыз.</p>
+            <div class="mt-3 p-2.5 rounded-xl bg-white border border-amber-100 text-xs font-semibold text-slate-900">
+              «Salaries are <strong>much higher</strong>, although the <strong>cost of living</strong> is <strong>a lot more expensive</strong>.»
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">3-қадам · Personal Condition</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Жеке таңдау (If I..., I would...)</h3>
+            <p class="text-sm text-slate-700 mt-1.5">Өз шартыңызды қойып, ойды логикалық түрде түйіндеңіз.</p>
+            <div class="mt-3 p-2.5 rounded-xl bg-white border border-emerald-100 text-xs font-semibold text-slate-900">
+              «<strong>If I worked</strong> remotely, <strong>I would move</strong> to a quieter city.»
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Realistic Speaking Prompt Cards -->
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">
+            6 түрлі өмірлік сұрақ (Әрқайсысын 3 қадаммен талқылаңыз):
+          </h3>
+          <div id="speakingPromptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: FINAL CHALLENGE & WRAP-UP ==================== -->
+    <section id="stage-5" class="stage-panel hidden fade-in space-y-6">
+      <div class="panel rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">
+            6-кезең · Final Challenge: City Decision Simulator &amp; Wrap-Up (7 мин)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+            Қай қала кімге тиімді? — 3 нақты кейіпкерге шешім қабылдаңыз
+          </h2>
+          <p class="text-slate-600 mt-1.5 text-base">
+            Төмендегі 3 адамның жағдайын оқыңыз. Екі қаланы салыстырып, <strong>Superlative</strong> (<em>the best / the most important</em>) және <strong>Second Conditional</strong> (<em>If he/she moved..., he/she would...</em>) арқылы ең дұрыс шешімді ұсыныңыз:
+          </p>
+        </div>
+
+        <div id="simulatorGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Mastery Checklist -->
+      <div class="panel rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+              Сабақ қорытындысы · Mastery Checklist
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">
+              Бүгінгі 60 минутта меңгерген дағдыларыңызды белгілеңіз:
+            </h3>
+          </div>
+          <span id="masteryCounter" class="text-sm font-extrabold text-emerald-800">0 / 6 орындалды</span>
+        </div>
+
+        <div id="masteryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+    Lesson 2: Big City vs. Smaller City — B1 Practical English · Screen-Share Teaching Platform
+  </footer>
+
+  <script>
+    // ==================== STAGE METADATA ====================
+    const stages = [
+      { id: 0, tab: "1. Warm-Up & Recall", time: "1-кезең · 7 мин (00–07)" },
+      { id: 1, tab: "2. Grammar Revision", time: "2-кезең · 12 мин (07–19)" },
+      { id: 2, tab: "3. New Vocabulary (7)", time: "3-кезең · 12 мин (19–31)" },
+      { id: 3, tab: "4. Reading Text", time: "4-кезең · 8 мин (31–39)" },
+      { id: 4, tab: "5. Speaking Mastery", time: "5-кезең · 14 мин (39–53)" },
+      { id: 5, tab: "6. Decision Simulator", time: "6-кезең · 7 мин (53–60)" }
+    ];
+
+    let currentStage = 0;
+
+    function renderStageHeader() {
+      const tabsEl = document.getElementById("stageTabs");
+      tabsEl.innerHTML = stages.map(s => `
+        <button
+          type="button"
+          onclick="goToStage(${s.id})"
+          class="px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            s.id === currentStage
+              ? "bg-blue-700 text-white border-blue-700 shadow-sm"
+              : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+          }"
+        >
+          ${s.tab}
+        </button>
+      `).join("");
+
+      document.getElementById("stageTimeBadge").textContent = `⏱ ${stages[currentStage].time}`;
+      document.getElementById("progressBar").style.width = `${((currentStage + 1) / stages.length) * 100}%`;
+      document.getElementById("prevBtn").disabled = currentStage === 0;
+      document.getElementById("nextBtn").disabled = currentStage === stages.length - 1;
+    }
+
+    function goToStage(idx) {
+      currentStage = idx;
+      document.querySelectorAll(".stage-panel").forEach((el, i) => {
+        el.classList.toggle("hidden", i !== idx);
+      });
+      renderStageHeader();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextStage() {
+      if (currentStage < stages.length - 1) goToStage(currentStage + 1);
+    }
+
+    function prevStage() {
+      if (currentStage > 0) goToStage(currentStage - 1);
+    }
+
+    // ==================== STAGE 1: WARM-UP & LESSON 1 RECALL ====================
+    const warmupCards = [
+      {
+        label: "Өнімді апта · Productive",
+        english: "«My week has been pretty productive — I finally solved a big task at work, so I feel relieved.»",
+        wordHint: "finally solved / relieved",
+        kzTranslation: "«Апта өте өнімді өтті — жұмыстағы үлкен тапсырманы ақыры шештім, сондықтан жеңілдеп қалдым.» (finally solved = ақыры шештім; relieved = жеңілдеген)"
+      },
+      {
+        label: "Қарбалас апта · Hectic",
+        english: "«Honestly, it's been quite hectic. I had back-to-back deadlines and barely had time to rest.»",
+        wordHint: "back-to-back / barely",
+        kzTranslation: "«Шынымды айтсам, апта өте қарбалас болды. Тапсырмалар бірінен соң бірі келіп, демалуға уақытым әрең жетті.» (back-to-back = бірінен соң бірі; barely = әрең)"
+      },
+      {
+        label: "Қалыпты апта · Ordinary",
+        english: "«Nothing unusual, just a steady week. I stuck to my routine and got everything done on time.»",
+        wordHint: "steady / stuck to my routine",
+        kzTranslation: "«Ерекше ештеңе жоқ, жай ғана бірқалыпты апта. Күнделікті тәртібіммен жүріп, бәрін уақытында бітірдім.» (steady = бірқалыпты; routine = күнделікті тәртіп)"
+      },
+      {
+        label: "Шаршататын апта · Exhausting",
+        english: "«A bit exhausting, actually. The traffic was awful this week, so I'm really looking forward to the weekend.»",
+        wordHint: "awful / looking forward to",
+        kzTranslation: "«Шынын айтсам, біраз шаршататын апта болды. Осы аптада кептеліс өте жаман болды, сондықтан демалысты асыға күтіп жүрмін.» (awful = өте жаман; look forward to = асыға күту)"
+      }
+    ];
+
+    let openWarmupKz = new Set();
+
+    function renderWarmup() {
+      const grid = document.getElementById("warmupGrid");
+      grid.innerHTML = warmupCards.map((c, idx) => {
+        const isOpen = openWarmupKz.has(idx);
+        return `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">${c.label}</span>
+              <p class="text-base font-bold text-slate-900 mt-3 leading-snug">${c.english}</p>
+            </div>
+            <div class="mt-4">
+              ${
+                isOpen
+                  ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 mb-2">${c.kzTranslation}</div>`
+                  : ""
+              }
+              <button
+                type="button"
+                onclick="toggleWarmupKz(${idx})"
+                class="w-full py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition ${
+                  isOpen
+                    ? "bg-white border-emerald-300 text-emerald-800"
+                    : "bg-white hover:bg-blue-50 border-slate-200 text-slate-700"
+                }"
+              >
+                <span>🇰🇿 ${isOpen ? "Қазақша аудармасын жасыру" : `Аудармасын көрсету (${c.wordHint})`}</span>
+                <span>${isOpen ? "▲" : "▼"}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleWarmupKz(idx) {
+      if (openWarmupKz.has(idx)) openWarmupKz.delete(idx);
+      else openWarmupKz.add(idx);
+      renderWarmup();
+    }
+
+    // Lesson 1 Vocabulary Recall Items
+    const lesson1RecallItems = [
+      { clue: "1. Жұмысқа немесе оқуға күнделікті барып-қайту жолы", answer: "commute" },
+      { clue: "2. Пәтерде тұрғаны үшін ай сайын төленетін жалдау ақысы", answer: "rent" },
+      { clue: "3. Бір артықшылықты алу үшін екіншісінен бас тарту (ымыра)", answer: "trade-off" },
+      { clue: "4. Үйіңіздің айналасындағы жергілікті тұрғын аудан / маңай", answer: "neighborhood" },
+      { clue: "5. Су, жарық, жылу және интернет үшін ай сайынғы төлемдер", answer: "utility bills" },
+      { clue: "6. Шешім қабылдағанда ең басты рөл атқаратын, құнды (маңызды)", answer: "important" }
+    ];
+
+    function renderRecall() {
+      const grid = document.getElementById("recallGrid");
+      const options = lesson1RecallItems.map(i => `<option value="${i.answer}">${i.answer}</option>`).join("");
+      grid.innerHTML = lesson1RecallItems.map((item, i) => `
+        <div id="recallCard-${i}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5">
+          <p class="text-sm font-bold text-slate-900">${item.clue}</p>
+          <div class="flex items-center gap-2">
+            <select id="recallSel-${i}" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold text-blue-700">
+              <option value="">— 1-сабақ сөзін таңдаңыз —</option>
+              ${options}
+            </select>
+            <span id="recallMark-${i}" class="text-sm font-extrabold"></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkRecall() {
+      let score = 0;
+      lesson1RecallItems.forEach((item, i) => {
+        const sel = document.getElementById(`recallSel-${i}`);
+        const mark = document.getElementById(`recallMark-${i}`);
+        const card = document.getElementById(`recallCard-${i}`);
+        if (sel.value === item.answer) {
+          score++;
+          card.classList.add("border-emerald-300", "bg-emerald-50/50");
+          card.classList.remove("border-rose-300", "bg-rose-50/50");
+          mark.className = "text-sm font-extrabold text-emerald-700";
+          mark.textContent = "✓";
+        } else {
+          card.classList.add("border-rose-300", "bg-rose-50/50");
+          card.classList.remove("border-emerald-300", "bg-emerald-50/50");
+          mark.className = "text-xs font-extrabold text-rose-700";
+          mark.textContent = item.answer;
+        }
+      });
+      document.getElementById("recallScore").textContent = `Нәтиже: ${score} / 6`;
+    }
+
+    function resetRecall() {
+      document.getElementById("recallScore").textContent = "";
+      renderRecall();
+    }
+
+    // ==================== STAGE 2: GRAMMAR REVISION QUIZ ====================
+    const grammarQuizData = [
+      {
+        q: "1. Almaty has ______ career opportunities than a small town.",
+        options: ["much more", "a lot of more", "most"],
+        correct: 0,
+        explain: "Дұрыс! Салыстырмалы шырайдың (more) алдында үлкен айырмашылықты көрсету үшін 'much' немесе 'a lot' қойылады ('of' қосылмайды)."
+      },
+      {
+        q: "2. In a smaller city, the morning commute is ______ faster — you save 40 minutes.",
+        options: ["slightly", "far", "the most"],
+        correct: 0 === 1 ? 0 : 1,
+        explain: "Дұрыс! 40 минут уақыт үнемдеу — үлкен айырмашылық, сондықтан 'far faster' (әлдеқайда жылдамырақ) ең дәл нұсқа."
+      },
+      {
+        q: "3. For me, affordable rent is ______ thing when choosing a city.",
+        options: ["more important", "the most important", "importantest"],
+        correct: 1,
+        explain: "Дұрыс! Көп фактордың ішінен ең бастысын таңдағанда Superlative қолданамыз: 'the most important'."
+      },
+      {
+        q: "4. If I ______ a remote job, I would move to a quieter city.",
+        options: ["find", "found", "will find"],
+        correct: 1,
+        explain: "Дұрыс! Second Conditional құрылымында 'If'-тен кейін Past Simple (found) тұрады, ал нәтижеде 'would move' қолданылады."
+      },
+      {
+        q: "5. If she lived in the city center, she ______ a car at all.",
+        options: ["wouldn't need", "didn't need", "won't need"],
+        correct: 0,
+        explain: "Дұрыс! Шартта 'lived' (Past Simple) тұрғандықтан, нәтиже бөлігінде 'wouldn't need' (қажет етпес еді) қолданылады."
+      },
+      {
+        q: "6. Public transport in Astana is ______ better than it was five years ago.",
+        options: ["much", "more", "the most"],
+        correct: 0,
+        explain: "Дұрыс! 'better' сөзінің өзі салыстырмалы шырай (good → better), сондықтан алдына тек 'much' күшейткішін қоямыз."
+      }
+    ];
+
+    let grammarQuizAnswers = {};
+
+    function renderGrammarQuiz() {
+      const container = document.getElementById("grammarQuizContainer");
+      container.innerHTML = grammarQuizData.map((item, qIdx) => {
+        const picked = grammarQuizAnswers[qIdx];
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-sm sm:text-base font-bold text-slate-900 mb-3">${item.q}</p>
+            <div class="flex flex-wrap gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = "bg-white border-slate-300 text-slate-800 hover:bg-blue-50";
+                if (picked !== undefined) {
+                  if (oIdx === item.correct) cls = "bg-emerald-600 border-emerald-600 text-white";
+                  else if (oIdx === picked) cls = "bg-rose-600 border-rose-600 text-white";
+                  else cls = "bg-white border-slate-200 text-slate-400";
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="pickGrammarAnswer(${qIdx}, ${oIdx})"
+                    class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${cls}"
+                  >
+                    ${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${
+              picked !== undefined
+                ? `<p class="mt-3 text-xs sm:text-sm font-semibold ${picked === item.correct ? "text-emerald-800" : "text-rose-700"}">${item.explain}</p>`
+                : ""
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickGrammarAnswer(qIdx, oIdx) {
+      grammarQuizAnswers[qIdx] = oIdx;
+      renderGrammarQuiz();
+    }
+
+    function resetGrammarQuiz() {
+      grammarQuizAnswers = {};
+      renderGrammarQuiz();
+    }
+
+    // ==================== STAGE 3: NEW VOCABULARY (7 WORDS, HIDDEN KAZAKH BY DEFAULT) ====================
+    const newVocabWords = [
+      {
+        word: "cost of living",
+        pos: "noun phrase · /kɒst əv ˈlɪvɪŋ/",
+        kazakh: "Өмір сүру құны (баспана, азық-түлік, көлік шығындары)",
+        example: "«The cost of living in Almaty is much higher than in smaller cities.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#EFF6FF"/><rect x="45" y="42" width="60" height="72" rx="8" fill="#2563EB"/><polygon points="40,42 75,18 110,42" fill="#1D4ED8"/><rect x="130" y="55" width="60" height="59" rx="8" fill="#10B981"/><text x="160" y="92" text-anchor="middle" fill="#FFF" font-size="22" font-weight="bold">₸</text><rect x="215" y="48" width="60" height="66" rx="8" fill="#F59E0B"/><circle cx="245" cy="81" r="16" fill="#FFF"/></svg>`
+      },
+      {
+        word: "public transport",
+        pos: "noun phrase · /ˌpʌblɪk ˈtrænspɔːt/",
+        kazakh: "Қоғамдық көлік (автобус, метро, троллейбус)",
+        example: "«If a city has reliable public transport, you don't need to buy a car.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#DBEAFE"/><rect y="116" width="320" height="34" fill="#475569"/><rect x="75" y="34" width="170" height="72" rx="14" fill="#1D4ED8"/><rect x="92" y="48" width="38" height="26" rx="5" fill="#E0F2FE"/><rect x="141" y="48" width="38" height="26" rx="5" fill="#E0F2FE"/><rect x="190" y="48" width="38" height="26" rx="5" fill="#E0F2FE"/><circle cx="112" cy="110" r="14" fill="#0F172A"/><circle cx="208" cy="110" r="14" fill="#0F172A"/></svg>`
+      },
+      {
+        word: "traffic jam",
+        pos: "noun · /ˈtræfɪk dʒæm/",
+        kazakh: "Көлік кептелісі",
+        example: "«Sitting in a traffic jam for two hours every day is exhausting.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#FEF2F2"/><rect y="112" width="320" height="38" fill="#334155"/><rect x="30" y="70" width="75" height="34" rx="8" fill="#DC2626"/><circle cx="48" cy="106" r="10" fill="#0F172A"/><circle cx="88" cy="106" r="10" fill="#0F172A"/><rect x="122" y="70" width="75" height="34" rx="8" fill="#F59E0B"/><circle cx="140" cy="106" r="10" fill="#0F172A"/><circle cx="180" cy="106" r="10" fill="#0F172A"/><rect x="214" y="70" width="75" height="34" rx="8" fill="#2563EB"/><circle cx="232" cy="106" r="10" fill="#0F172A"/><circle cx="272" cy="106" r="10" fill="#0F172A"/></svg>`
+      },
+      {
+        word: "career opportunities",
+        pos: "noun phrase · /kəˈrɪər ˌɒpəˈtjuːnətiz/",
+        kazakh: "Мансаптық мүмкіндіктер (жұмыс табу және өсу жолдары)",
+        example: "«Big cities offer far better career opportunities in IT and logistics.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#ECFDF5"/><rect x="70" y="92" width="38" height="34" rx="4" fill="#6EE7B7"/><rect x="122" y="72" width="38" height="54" rx="4" fill="#34D399"/><rect x="174" y="50" width="38" height="76" rx="4" fill="#10B981"/><rect x="226" y="28" width="38" height="98" rx="4" fill="#059669"/></svg>`
+      },
+      {
+        word: "pace of life",
+        pos: "noun phrase · /peɪs əv laɪf/",
+        kazakh: "Өмір ырғағы (қаладағы қозғалыс пен жұмыс жылдамдығы)",
+        example: "«The pace of life in a smaller city is much calmer and less stressful.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#FFFBEB"/><circle cx="160" cy="75" r="46" fill="#FFF" stroke="#D97706" stroke-width="6"/><line x1="160" y1="75" x2="160" y2="46" stroke="#B45309" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="75" x2="184" y2="86" stroke="#D97706" stroke-width="5" stroke-linecap="round"/></svg>`
+      },
+      {
+        word: "crowded",
+        pos: "adjective · /ˈkraʊdɪd/",
+        kazakh: "Адам көп / лық толы",
+        example: "«Shopping malls and buses get really crowded on Saturday afternoon.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#F1F5F9"/><circle cx="95" cy="56" r="14" fill="#3B82F6"/><rect x="77" y="74" width="36" height="44" rx="10" fill="#3B82F6"/><circle cx="160" cy="52" r="14" fill="#1D4ED8"/><rect x="142" y="70" width="36" height="48" rx="10" fill="#1D4ED8"/><circle cx="225" cy="56" r="14" fill="#60A5FA"/><rect x="207" y="74" width="36" height="44" rx="10" fill="#60A5FA"/></svg>`
+      },
+      {
+        word: "affordable",
+        pos: "adjective · /əˈfɔːdəbl/",
+        kazakh: "Қалтаға қонымды / бағасы қолжетімді",
+        example: "«Renting a two-room apartment is much more affordable outside the center.»",
+        svg: `<svg viewBox="0 0 320 150" class="w-full h-full"><rect width="320" height="150" fill="#ECFDF5"/><circle cx="160" cy="75" r="44" fill="#059669"/><polyline points="140,76 154,90 182,60" stroke="#FFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    // Hidden by default so translation appears ONLY when clicked
+    let revealedNewVocab = new Set();
+
+    function renderNewVocabCards() {
+      const grid = document.getElementById("newVocabGrid");
+      grid.innerHTML = newVocabWords.map((item, idx) => {
+        const isShown = revealedNewVocab.has(idx);
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-32 w-full bg-slate-50 border-b border-slate-100 overflow-hidden">
+                ${item.svg}
+              </div>
+              <div class="p-4">
+                <span class="text-[11px] font-semibold text-slate-400 block">${item.pos}</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${item.word}</h3>
+                <p class="text-sm text-slate-700 mt-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
+                  ${item.example}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4">
+              <button
+                type="button"
+                onclick="toggleSingleNewVocab(${idx})"
+                class="w-full px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition ${
+                  isShown
+                    ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                    : "bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700 hover:text-blue-700"
+                }"
+              >
+                ${
+                  isShown
+                    ? `<span class="font-bold text-emerald-950">${item.kazakh}</span>
+                       <span class="text-xs text-emerald-700 shrink-0">Жасыру</span>`
+                    : `<span>🇰🇿 Қазақша аудармасын көрсету</span>
+                       <span class="text-xs text-slate-400 shrink-0">Басу</span>`
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allBtn = document.getElementById("toggleAllVocabBtn");
+      allBtn.textContent = revealedNewVocab.size === newVocabWords.length
+        ? "🙈 Барлық аударманы жасыру"
+        : "🇰🇿 Барлық аударманы көрсету";
+    }
+
+    function toggleSingleNewVocab(idx) {
+      if (revealedNewVocab.has(idx)) revealedNewVocab.delete(idx);
+      else revealedNewVocab.add(idx);
+      renderNewVocabCards();
+    }
+
+    function toggleAllNewVocab() {
+      if (revealedNewVocab.size === newVocabWords.length) revealedNewVocab.clear();
+      else newVocabWords.forEach((_, i) => revealedNewVocab.add(i));
+      renderNewVocabCards();
+    }
+
+    // 7-Sentence Fill-in-the-Blank Exercise
+    const newVocabFillSentences = [
+      { before: "1. Moving to a major city gives you better ", after: " and higher salaries.", answer: "career opportunities" },
+      { before: "2. I hate driving at 6 PM because I always get stuck in a ", after: ".", answer: "traffic jam" },
+      { before: "3. Compared to the capital, the ", after: " in a regional city is much lower.", answer: "cost of living" },
+      { before: "4. The metro and buses are clean, so ", after: " is very convenient here.", answer: "public transport" },
+      { before: "5. The metro is too ", after: " during rush hour — there is nowhere to sit.", answer: "crowded" },
+      { before: "6. After a stressful year, she wanted a slower ", after: " near the mountains.", answer: "pace of life" },
+      { before: "7. Buying an apartment is more ", after: " when two people share the budget.", answer: "affordable" }
+    ];
+
+    function renderNewVocabFill() {
+      const container = document.getElementById("newVocabFillContainer");
+      const optionsHtml = newVocabWords.map(w => `<option value="${w.word}">${w.word}</option>`).join("");
+      container.innerHTML = newVocabFillSentences.map((item, i) => `
+        <div id="nvCard-${i}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed">
+          <span>${item.before}</span>
+          <select id="nvSel-${i}" class="mx-1 px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-blue-700">
+            <option value="">— сөзді таңдаңыз —</option>
+            ${optionsHtml}
+          </select>
+          <span>${item.after}</span>
+          <div id="nvFb-${i}" class="hidden mt-2 text-xs font-bold"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkNewVocabFill() {
+      let score = 0;
+      newVocabFillSentences.forEach((item, i) => {
+        const sel = document.getElementById(`nvSel-${i}`);
+        const fb = document.getElementById(`nvFb-${i}`);
+        const card = document.getElementById(`nvCard-${i}`);
+        fb.classList.remove("hidden");
+        if (sel.value === item.answer) {
+          score++;
+          card.classList.add("border-emerald-300", "bg-emerald-50/40");
+          card.classList.remove("border-rose-300", "bg-rose-50/40");
+          fb.className = "mt-2 text-xs font-bold text-emerald-700";
+          fb.textContent = `✓ Дұрыс! (${item.answer})`;
+        } else {
+          card.classList.add("border-rose-300", "bg-rose-50/40");
+          card.classList.remove("border-emerald-300", "bg-emerald-50/40");
+          fb.className = "mt-2 text-xs font-bold text-rose-700";
+          fb.textContent = `✕ Дұрыс жауап: ${item.answer}`;
+        }
+      });
+      document.getElementById("newVocabScore").textContent = `Нәтиже: ${score} / 7`;
+    }
+
+    function resetNewVocabFill() {
+      document.getElementById("newVocabScore").textContent = "";
+      renderNewVocabFill();
+    }
+
+    // ==================== STAGE 4: READING TEXT & QUESTIONS ====================
+    let readingHighlighted = false;
+
+    const readingParagraphs = [
+      [
+        { t: "When young professionals in Kazakhstan decide where to build their future, they often compare Almaty with a smaller city. In a big city, " },
+        { t: "career opportunities", type: "vocab" },
+        { t: " are " },
+        { t: "much better", type: "comp" },
+        { t: ", and salaries are " },
+        { t: "significantly higher", type: "comp" },
+        { t: ". You also have access to a wide network of companies and modern " },
+        { t: "public transport", type: "vocab" },
+        { t: "." }
+      ],
+      [
+        { t: "However, the " },
+        { t: "cost of living", type: "vocab" },
+        { t: " in Almaty is " },
+        { t: "a lot more expensive", type: "comp" },
+        { t: ". Both " },
+        { t: "rent", type: "vocab" },
+        { t: " and daily expenses take a big part of your salary. In addition, the streets are " },
+        { t: "far more crowded", type: "comp" },
+        { t: ", and getting stuck in a evening " },
+        { t: "traffic jam", type: "vocab" },
+        { t: " makes your daily " },
+        { t: "commute", type: "vocab" },
+        { t: " stressful. " },
+        { t: "If you worked", type: "cond" },
+        { t: " on the other side of the city, " },
+        { t: "you would spend", type: "cond" },
+        { t: " almost two hours a day just traveling." }
+      ],
+      [
+        { t: "In a smaller city, housing is " },
+        { t: "much more affordable", type: "comp" },
+        { t: ", and the " },
+        { t: "pace of life", type: "vocab" },
+        { t: " is calmer. " },
+        { t: "If you lived", type: "cond" },
+        { t: " in a quieter " },
+        { t: "neighborhood", type: "vocab" },
+        { t: " there, " },
+        { t: "you would have", type: "cond" },
+        { t: " more free time and lower stress, although local salaries would be " },
+        { t: "a bit lower", type: "comp" },
+        { t: ". Ultimately, finding " },
+        { t: "the best", type: "comp" },
+        { t: " city depends on what is " },
+        { t: "the most important", type: "comp" },
+        { t: " priority for you right now—fast career growth or a balanced " },
+        { t: "trade-off", type: "vocab" },
+        { t: " between time and money." }
+      ]
+    ];
+
+    function renderReadingText() {
+      const container = document.getElementById("readingTextBody");
+      const legend = document.getElementById("readingLegend");
+      const btnText = document.getElementById("highlightBtnText");
+
+      legend.classList.toggle("hidden", !readingHighlighted);
+      btnText.textContent = readingHighlighted ? "Бояуды өшіру" : "Грамматика мен сөздікті бояу";
+
+      container.innerHTML = readingParagraphs.map(para => {
+        const html = para.map(seg => {
+          if (!readingHighlighted || !seg.type) return seg.t;
+          if (seg.type === "vocab") {
+            return `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-950 font-bold border-b-2 border-emerald-500">${seg.t}</span>`;
+          }
+          if (seg.type === "comp") {
+            return `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-950 font-bold border-b-2 border-blue-500">${seg.t}</span>`;
+          }
+          return `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 font-bold border-b-2 border-amber-500">${seg.t}</span>`;
+        }).join("");
+        return `<p>${html}</p>`;
+      }).join("");
+    }
+
+    function toggleReadingHighlights() {
+      readingHighlighted = !readingHighlighted;
+      renderReadingText();
+    }
+
+    const readingDiscussionQuestions = [
+      {
+        q: "1. Мәтін бойынша Алматының басты екі артықшылығы мен екі кемшілігі қандай?",
+        prompt: "In Almaty, career opportunities are much better, whereas the cost of living and traffic jams are..."
+      },
+      {
+        q: "2. Егер сіз қашықтан (remote) жұмыс істесеңіз, үлкен қалада қалар ма едіңіз, әлде шағын қалаға көшер ме едіңіз?",
+        prompt: "If I worked remotely, I would choose... because..."
+      },
+      {
+        q: "3. Сіз үшін дәл қазір ең маңыздысы (the most important thing) не — жылдам мансап па, әлде тыныш өмір ырғағы ма?",
+        prompt: "Right now, the most important thing for me is... because..."
+      }
+    ];
+
+    function renderReadingQuestions() {
+      const container = document.getElementById("readingQuestionsContainer");
+      container.innerHTML = readingDiscussionQuestions.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-base font-bold text-slate-900">${item.q}</p>
+          <p class="text-xs sm:text-sm text-blue-700 font-semibold mt-2 bg-white px-3 py-2 rounded-xl border border-blue-100">
+            💡 Жауап бастамасы: «${item.prompt}»
+          </p>
+        </div>
+      `).join("");
+    }
+
+    // ==================== STAGE 5: STRUCTURED SPEAKING MASTERY ====================
+    const speakingPrompts = [
+      {
+        num: "1",
+        angle: "Жұмыс және мансап · Career & Work",
+        question: "«Where is it easier to build a career — in a big city or a smaller one? Why?»",
+        kzQuestion: "Қай жерде мансап құру оңайырақ — үлкен қалада ма, әлде шағын қалада ма?",
+        starters: [
+          "1. Honestly, a big city is much better for career growth.",
+          "2. Big companies offer far more career opportunities, whereas smaller cities have fewer open positions.",
+          "3. If I wanted to get promoted faster, I would definitely stay in a major city."
+        ]
+      },
+      {
+        num: "2",
+        angle: "Көлік және кептеліс · Transport & Traffic",
+        question: "«How does daily transport affect your mood and energy? Would you prefer driving or public transport?»",
+        kzQuestion: "Күнделікті жол жүру көңіл-күйіңіз бен күшіңізге қалай әсер етеді?",
+        starters: [
+          "1. For me, a short commute is the most important part of a good day.",
+          "2. Driving in a traffic jam is a lot more stressful than taking the metro, although buses get crowded.",
+          "3. If public transport were faster in my neighborhood, I would never drive to work."
+        ]
+      },
+      {
+        num: "3",
+        angle: "Демалыс және күйзеліс · Leisure & Stress",
+        question: "«Compare weekends in a busy metropolis and in a quiet town. Where do you actually rest better?»",
+        kzQuestion: "Үлкен мегаполис пен тыныш қаладағы демалыс күндерін салыстырыңыз.",
+        starters: [
+          "1. On weekends, a smaller city feels much more relaxing.",
+          "2. A big city has more cafes and events, whereas a quiet town has a slower pace of life and cleaner air.",
+          "3. If I had a free weekend, I would go somewhere quiet away from crowded malls."
+        ]
+      },
+      {
+        num: "4",
+        angle: "Жаңа қалаға көшу · Relocating for a Job",
+        question: "«Imagine a company in another city offers you a 30% higher salary. Would you move? What would you check first?»",
+        kzQuestion: "Басқа қаладағы компания 30% жоғары жалақы ұсынса, көшер ме едіңіз?",
+        starters: [
+          "1. Before deciding, I would calculate the real cost of living first.",
+          "2. A higher salary sounds great, however rent and utility bills there might be much higher too.",
+          "3. If I still saved more money after paying rent, I would accept the offer."
+        ]
+      },
+      {
+        num: "5",
+        angle: "Қалтаға қонымды қала · Affordability",
+        question: "«What makes a city truly affordable for a young specialist — cheap rent, good public transport, or low food prices?»",
+        kzQuestion: "Жас маман үшін қаланы шынымен қолжетімді (affordable) ететін басты нәрсе не?",
+        starters: [
+          "1. In my opinion, affordable rent is the biggest factor.",
+          "2. Housing takes much more money than food or bus tickets.",
+          "3. If rent were cheaper in the center, young people would have a far better quality of life."
+        ]
+      },
+      {
+        num: "6",
+        angle: "Досыңызға кеңес · Giving Practical Advice",
+        question: "«Your friend hates traffic jams and high rent, but wants a good job. What practical advice would you give?»",
+        kzQuestion: "Кептеліс пен қымбат пәтерақыны жек көретін, бірақ жақсы жұмыс іздеген досыңызға қандай кеңес бересіз?",
+        starters: [
+          "1. I would tell them to look for a hybrid or remote job first.",
+          "2. Living near a metro station is slightly more expensive, but it saves hours every week.",
+          "3. If I were in their shoes, I would choose a balanced trade-off instead of the cheapest flat."
+        ]
+      }
+    ];
+
+    let revealedSpeakingHelpers = new Set();
+
+    function renderSpeakingPrompts() {
+      const grid = document.getElementById("speakingPromptsGrid");
+      grid.innerHTML = speakingPrompts.map((item, idx) => {
+        const isOpen = revealedSpeakingHelpers.has(idx);
+        return `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-700 text-white text-xs font-bold">Сұрақ #${item.num}</span>
+                <span class="text-xs font-semibold text-slate-500">${item.angle}</span>
+              </div>
+              <p class="text-base font-extrabold text-slate-900 leading-snug">${item.question}</p>
+              <p class="text-xs text-slate-500 mt-1.5">${item.kzQuestion}</p>
+            </div>
+
+            <div class="mt-4">
+              ${
+                isOpen
+                  ? `<div class="p-3.5 rounded-xl bg-white border border-blue-200 space-y-1.5 mb-2.5 text-xs sm:text-sm text-slate-800">
+                       <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">3 қадамдық көмекші үлгі:</div>
+                       ${item.starters.map(st => `<p class="font-medium">${st}</p>`).join("")}
+                     </div>`
+                  : ""
+              }
+              <button
+                type="button"
+                onclick="toggleSpeakingHelper(${idx})"
+                class="w-full py-2 px-3.5 rounded-xl border text-xs font-semibold flex items-center justify-between transition ${
+                  isOpen
+                    ? "bg-blue-50 border-blue-300 text-blue-800"
+                    : "bg-white hover:bg-slate-100 border-slate-200 text-slate-700"
+                }"
+              >
+                <span>${isOpen ? "🙈 Көмекші сөйлемдерді жасыру" : "💡 Көмекші сөйлемдерді көрсету (қажет болса)"}</span>
+                <span>${isOpen ? "▲" : "▼"}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSpeakingHelper(idx) {
+      if (revealedSpeakingHelpers.has(idx)) revealedSpeakingHelpers.delete(idx);
+      else revealedSpeakingHelpers.add(idx);
+      renderSpeakingPrompts();
+    }
+
+    // ==================== STAGE 6: DECISION SIMULATOR & WRAP-UP ====================
+    const decisionProfiles = [
+      {
+        badge: "Профиль #1 · Айдана (25 жаста)",
+        role: "Қашықтан жұмыс істейтін UX-дизайнер",
+        goal: "Пәтер сатып алуға ақша жинағысы келеді, кептеліс пен шуды ұнатпайды.",
+        options: "Нұсқа А: Алматы орталығы · Нұсқа Б: Шағын тыныш қала",
+        sampleVerdict: "Option B is the best choice for Aidana. The cost of living is much lower, and the pace of life is calmer. If she moved to a smaller city, she would save a lot more money every month."
+      },
+      {
+        badge: "Профиль #2 · Данияр (23 жаста)",
+        role: "Жас логистика маманы (мансап бастаушы)",
+        goal: "Ірі халықаралық компанияда тәжірибе жинап, тез өскісі келеді.",
+        options: "Нұсқа А: Ірі мегаполис · Нұсқа Б: Аудан орталығы",
+        sampleVerdict: "Option A is far better for Daniyar because career opportunities are much wider. If he stayed in a small town, he wouldn't find as many logistics companies."
+      },
+      {
+        badge: "Профиль #3 · Әлия мен Арман",
+        role: "Екі кішкентай баласы бар жас отбасы",
+        goal: "Кең пәтер, жақын маңдағы саябақ және қауіпсіз аудан қажет.",
+        options: "Нұсқа А: Шулы орталықтағы 1 бөлмелі пәтер · Нұсқа Б: Тыныш аудандағы 3 бөлмелі пәтер",
+        sampleVerdict: "Option B is the most practical trade-off. Although the commute is slightly longer, a three-room flat in a safe neighborhood is much more comfortable for children."
+      }
+    ];
+
+    let revealedSimulators = new Set();
+
+    function renderSimulator() {
+      const grid = document.getElementById("simulatorGrid");
+      grid.innerHTML = decisionProfiles.map((p, idx) => {
+        const isOpen = revealedSimulators.has(idx);
+        return `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">${p.badge}</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-3">${p.role}</h3>
+              <p class="text-sm text-slate-700 mt-1.5"><strong>Мақсаты:</strong> ${p.goal}</p>
+              <div class="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-blue-800">
+                ${p.options}
+              </div>
+            </div>
+
+            <div class="mt-4">
+              ${
+                isOpen
+                  ? `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 mb-2.5">
+                       <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block mb-1">Үлгі шешім:</span>
+                       ${p.sampleVerdict}
+                     </div>`
+                  : ""
+              }
+              <button
+                type="button"
+                onclick="toggleSimulator(${idx})"
+                class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                  isOpen
+                    ? "bg-white border border-emerald-300 text-emerald-800"
+                    : "bg-blue-700 text-white hover:bg-blue-800"
+                }"
+              >
+                ${isOpen ? "Үлгі шешімді жасыру" : "Үлгі шешімді тексеру"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSimulator(idx) {
+      if (revealedSimulators.has(idx)) revealedSimulators.delete(idx);
+      else revealedSimulators.add(idx);
+      renderSimulator();
+    }
+
+    const masteryItems = [
+      "1-сабақтағы 6 сөзді (commute, rent, trade-off, neighborhood, utility bills, important) еркін еске түсірдім",
+      "Үлкен және кіші айырмашылықты (much / far / a lot vs. a bit / slightly) дұрыс ажыраттым",
+      "Superlative (the most important / the best / the biggest) арқылы №1 таңдауды атадым",
+      "Second Conditional (If I lived / worked..., I would...) арқылы нақты болжам жасадым",
+      "Қала өміріне қатысты 7 жаңа сөзді (cost of living, traffic jam, affordable, т.б.) сөйлемде қолдандым",
+      "Кез келген сұраққа 3 қадамдық жүйемен (Нақты жауап → Салыстыру → Жеке шарт) жауап бердім"
+    ];
+
+    let masteryChecked = new Set();
+
+    function renderMastery() {
+      const grid = document.getElementById("masteryGrid");
+      grid.innerHTML = masteryItems.map((txt, idx) => {
+        const done = masteryChecked.has(idx);
+        return `
+          <button
+            type="button"
+            onclick="toggleMastery(${idx})"
+            class="p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition ${
+              done
+                ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100"
+            }"
+          >
+            <span>${txt}</span>
+            <span class="text-base font-extrabold shrink-0">${done ? "✓" : "○"}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("masteryCounter").textContent = `${masteryChecked.size} / ${masteryItems.length} орындалды`;
+    }
+
+    function toggleMastery(idx) {
+      if (masteryChecked.has(idx)) masteryChecked.delete(idx);
+      else masteryChecked.add(idx);
+      renderMastery();
+    }
+
+    // ==================== KEYBOARD SHORTCUTS & INIT ====================
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key === "ArrowRight") nextStage();
+      if (e.key === "ArrowLeft") prevStage();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStageHeader();
+      renderWarmup();
+      renderRecall();
+      renderGrammarQuiz();
+      renderNewVocabCards();
+      renderNewVocabFill();
+      renderReadingText();
+      renderReadingQuestions();
+      renderSpeakingPrompts();
+      renderSimulator();
+      renderMastery();
+    });
+  </script>
+</body>
+</html>
